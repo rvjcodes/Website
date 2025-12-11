@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Must Be Love - Full Movie | CineMax</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h3>CineMax</h3>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movies.html">Movies</a></li>
+                <li><a href="#popular">Popular</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search movies, series...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <a href="login.html" class="btn-login">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Movie Player Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="movie-player-container">
+                <div class="movie-header">
+                    <h1>Must Be Love</h1>
+                    <div class="movie-meta">
+                        <span class="year">2013</span>
+                        <span class="rating">⭐ 7.8</span>
+                        <span class="duration">2h 15m</span>
+                    </div>
+                </div>
+
+                <!-- Video Player -->
+                <div class="video-player-main" id="videoContainer">
+                    <div class="fullscreen-overlay" id="fullscreenOverlay">
+                        <h2>Must Be Love</h2>
+                    </div>
+                    <video controls autoplay style="width: 100%; border-radius: 12px;">
+                        <source src="Trailer/Must Be Love Official Trailer Daniel Padilla and Kathryn Bernardo Must Be Love.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <!-- Movie Controls -->
+                <div class="movie-controls">
+                    <button class="btn-primary" onclick="toggleFullscreen()">
+                        <span class="icon">⛶</span> Fullscreen
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='index.html'">
+                        <span class="icon">←</span> Back to Home
+                    </button>
+                </div>
+
+                <!-- Movie Details -->
+                <div class="movie-details-full">
+                    <h3>About this movie</h3>
+                    <p>"Must Be Love" is a heartwarming romantic drama that tells the story of two individuals who discover that sometimes love finds you when you least expect it. Set against the beautiful backdrop of the Philippines, this film explores themes of destiny, family, and the power of second chances.</p>
+                    <p>Starring Daniel Padilla and Kathryn Bernardo, this movie showcases their incredible chemistry as they navigate the complexities of modern relationships while dealing with personal challenges and family expectations.</p>
+                    
+                    <div class="movie-specs">
+                        <div class="spec-item">
+                            <strong>Director:</strong> Cathy Garcia-Molina
+                        </div>
+                        <div class="spec-item">
+                            <strong>Cast:</strong> Daniel Padilla, Kathryn Bernardo, Maricel Soriano
+                        </div>
+                        <div class="spec-item">
+                            <strong>Genre:</strong> Romance, Drama
+                        </div>
+                        <div class="spec-item">
+                            <strong>Release Date:</strong> August 7, 2013
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CineMax</h3>
+                    <p>Watch HD movies online for free. Highest Rated Movies Recommendation.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html">Movies</a></li>
+                        <li><a href="#action">Action Movies</a></li>
+                        <li><a href="#popular">Popular</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CineMax. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFullscreen() {
+            const video = document.querySelector('video');
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            } else if (video.webkitRequestFullscreen) {
+                video.webkitRequestFullscreen();
+            } else if (video.msRequestFullscreen) {
+                video.msRequestFullscreen();
+            }
+        }
+
+        // Fullscreen overlay functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoContainer = document.getElementById('videoContainer');
+            const overlay = document.getElementById('fullscreenOverlay');
+            let hideTimeout;
+
+            // Show overlay on mousemove/hover
+            videoContainer.addEventListener('mousemove', function() {
+                overlay.style.opacity = '1';
+                clearTimeout(hideTimeout);
+                
+                // Hide overlay after 2 seconds of no activity
+                hideTimeout = setTimeout(function() {
+                    overlay.style.opacity = '0';
+                }, 2000);
+            });
+
+            // Also show overlay when video enters fullscreen
+            const video = document.getElementById('moviePlayer');
+            video.addEventListener('fullscreenchange', function() {
+                if (document.fullscreenElement) {
+                    overlay.style.opacity = '1';
+                    clearTimeout(hideTimeout);
+                    
+                    // Hide overlay after 2 seconds
+                    hideTimeout = setTimeout(function() {
+                        overlay.style.opacity = '0';
+                    }, 2000);
+                } else {
+                    // Reset when exiting fullscreen
+                    clearTimeout(hideTimeout);
+                    overlay.style.opacity = '0';
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .movie-player-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .movie-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .movie-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .video-player-main {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .fullscreen-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-align: left;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .fullscreen-overlay h2 {
+            color: white;
+            font-size: 24px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+            margin: 0;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .movie-controls {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-primary .icon {
+            font-size: 18px;
+        }
+
+        .btn-secondary .icon {
+            font-size: 16px;
+        }
+
+        .movie-details-full h3 {
+            font-size: 24px;
+            margin: 0 0 15px 0;
+            color: #ffffff;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .movie-details-full p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .movie-specs {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .spec-item {
+            margin-bottom: 12px;
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        .spec-item strong {
+            color: #fff;
+            width: 120px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .movie-header h1 {
+                font-size: 28px;
+            }
+            
+            .movie-meta {
+                font-size: 14px;
+                gap: 10px;
+            }
+            
+            .movie-controls {
+                flex-direction: column;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .movie-header h1 {
+                font-size: 24px;
+            }
+            
+            .spec-item strong {
+                width: 100px;
+            }
+        }
+    </style>
+</body>
+</html>
